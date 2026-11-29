@@ -14,11 +14,19 @@ public class MGameManager : MonoBehaviour
     public Slider volumeSlider;
     public TextMeshProUGUI volumeText;
     public List<Scene> list;
+    public GameObject RoomTwoDoor;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         objective = false;
     }
+    
+   void Update()
+    {
+    DestroyDoor();
+    }
+
+
 
     //private void Awake()
     //{
@@ -47,7 +55,6 @@ public class MGameManager : MonoBehaviour
     }
 
 
-
     public void LoadScene(int sceneIndex)
     {
         StartCoroutine(LoadSceneAsync(sceneIndex));
@@ -63,6 +70,15 @@ public class MGameManager : MonoBehaviour
         }
         Scene newlyLoadedScene = SceneManager.GetSceneAt(SceneManager.sceneCount - 1);
         SceneManager.SetActiveScene(newlyLoadedScene);
+    }
+
+    public void DestroyDoor()
+    {
+            if (objective == true)
+        {
+            Debug.Log("Destroyed");
+            Destroy(RoomTwoDoor);
+        }
     }
 
 }

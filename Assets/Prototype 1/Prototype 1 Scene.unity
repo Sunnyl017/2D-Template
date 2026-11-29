@@ -284,10 +284,8 @@ GameObject:
   m_Component:
   - component: {fileID: 636017031}
   - component: {fileID: 636017030}
-  - component: {fileID: 636017032}
   - component: {fileID: 636017034}
   - component: {fileID: 636017033}
-  - component: {fileID: 636017036}
   - component: {fileID: 636017035}
   m_Layer: 0
   m_Name: Game Manager
@@ -356,23 +354,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &636017032
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 636017029}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3d49d4c9c62140d4ba893c166f0a4cd4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MGameManager
-  objective: 0
-  isMuted: 0
-  volume: 0.5
-  volumeText: {fileID: 0}
-  list: []
 --- !u!114 &636017033
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -429,51 +410,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 636017029}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Script: {fileID: 11500000, guid: 3d49d4c9c62140d4ba893c166f0a4cd4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
-  m_SerializedVersion: 0
-  m_OverrideArea: 0
-  m_Area: 0
-  m_OverrideGenerateLinks: 0
-  m_GenerateLinks: 0
-  m_IgnoreFromBuild: 0
-  m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
---- !u!114 &636017036
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 636017029}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 148387606d0ccd84fa326ca211f274ba, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: NavMeshComponents::UnityEngine.AI.NavMeshSurface2d
-  m_AgentTypeID: 0
-  m_CollectObjects: 0
-  m_Size: {x: 10, y: 10, z: 10}
-  m_Center: {x: 0, y: 2, z: 0}
-  m_LayerMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_UseGeometry: 0
-  m_OverrideByGrid: 0
-  m_UseMeshPrefab: {fileID: 0}
-  m_CompressBounds: 0
-  m_OverrideVector: {x: 1, y: 1, z: 1}
-  m_DefaultArea: 0
-  m_IgnoreNavMeshAgent: 1
-  m_IgnoreNavMeshObstacle: 1
-  m_OverrideTileSize: 0
-  m_TileSize: 256
-  m_OverrideVoxelSize: 0
-  m_VoxelSize: 0.16666667
-  m_BuildHeightMesh: 0
-  m_HideEditorLogs: 0
-  m_NavMeshData: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::MGameManager
+  objective: 0
+  isMuted: 0
+  volume: 0.5
+  volumeText: {fileID: 0}
+  list: []
+  RoomTwoDoor: {fileID: 1982119529}
 --- !u!1 &671237247
 GameObject:
   m_ObjectHideFlags: 0
@@ -1586,16 +1531,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 884731109}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Script: {fileID: 11500000, guid: 9809bf1345abc5648af68b3a82653f08, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
-  m_SerializedVersion: 0
+  m_EditorClassIdentifier: NavMeshPlus::NavMeshPlus.Components.NavMeshModifier
   m_OverrideArea: 1
   m_Area: 1
-  m_OverrideGenerateLinks: 0
-  m_GenerateLinks: 0
   m_IgnoreFromBuild: 0
-  m_ApplyToChildren: 1
   m_AffectedAgents: ffffffff
 --- !u!1 &891181461
 GameObject:
@@ -2829,16 +2770,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 1270722957}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
+  m_Script: {fileID: 11500000, guid: 9809bf1345abc5648af68b3a82653f08, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
-  m_SerializedVersion: 0
+  m_EditorClassIdentifier: NavMeshPlus::NavMeshPlus.Components.NavMeshModifier
   m_OverrideArea: 1
   m_Area: 1
-  m_OverrideGenerateLinks: 0
-  m_GenerateLinks: 0
   m_IgnoreFromBuild: 0
-  m_ApplyToChildren: 1
   m_AffectedAgents: ffffffff
 --- !u!1 &1291157052
 GameObject:
@@ -4046,7 +3983,7 @@ GameObject:
   - component: {fileID: 1903298983}
   - component: {fileID: 1903298984}
   m_Layer: 0
-  m_Name: Circle
+  m_Name: Key
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4174,7 +4111,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f41818852cb15c4a801d6d3f3cd6fd1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Key
-  gm: {fileID: 0}
+  gm: {fileID: 636017035}
 --- !u!1 &1921667719
 GameObject:
   m_ObjectHideFlags: 0
@@ -4498,7 +4435,7 @@ GameObject:
   - component: {fileID: 1982119530}
   - component: {fileID: 1982119533}
   m_Layer: 6
-  m_Name: Square (19)
+  m_Name: Room Two Door
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4850,6 +4787,6 @@ SceneRoots:
   - {fileID: 932093858}
   - {fileID: 1104132955}
   - {fileID: 1989926272}
-  - {fileID: 636017031}
   - {fileID: 1903298982}
+  - {fileID: 636017031}
   - {fileID: 1869322494}
