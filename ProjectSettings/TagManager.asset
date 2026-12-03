@@ -52,5 +52,8 @@ TagManager:
   - name: Button
     uniqueID: 2577589209
     locked: 0
+  - name: Doors
+    uniqueID: 2666575171
+    locked: 0
   m_RenderingLayers:
   - Default
