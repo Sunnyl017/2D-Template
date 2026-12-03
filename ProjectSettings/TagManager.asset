@@ -8,6 +8,7 @@ TagManager:
   - Hazard
   - Exit
   - Door
+  - Walls
   layers:
   - Default
   - TransparentFX

@@ -23,7 +23,7 @@ public class MGameManager : MonoBehaviour
     
    void Update()
     {
-    DestroyDoor();
+        DestroyDoor();
     }
 
 
@@ -74,7 +74,7 @@ public class MGameManager : MonoBehaviour
 
     public void DestroyDoor()
     {
-            if (objective == true)
+        if (objective == true)
         {
             Debug.Log("Destroyed");
             Destroy(RoomTwoDoor);
