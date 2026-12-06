@@ -17,21 +17,22 @@ public class MPlayerController : MonoBehaviour
         playerHealth = 3;
     }
 
-    // Update is called once per frame
  public void OnMove(InputValue value)
     {
-        Vector2 movementValue = value.Get<Vector2>();
+         movementX = value.Get<Vector2>().x;
+         movementY = value.Get<Vector2>().y;
 
-        movementX = movementValue.x;
-        movementY = movementValue.y;
+        //movementX = movementValue.x;
+        //movementY = movementValue.y;
     }
     
     public void FixedUpdate()
     {
+            //Vector3 movement = new(movementX, movementY, 0);
+            rb.linearVelocity = new Vector2(movementX * speed, rb.linearVelocityY);
+            rb.linearVelocity = new Vector2(rb.linearVelocityX, movementY * speed);
+            //rb.linearVelocity = new Vector2(movementX * speed, rb.linearVelocityY);
      
-        Vector3 movement = new(movementX, movementY, 0);
-        rb.AddForce(movement * speed, ForceMode2D.Impulse);
-        
     }
     public void Update()
     {

@@ -7,9 +7,11 @@ public class EnemyController : MonoBehaviour
     public MPlayerController mPC;
     Rigidbody2D rb;
     NavMeshAgent navMesh;
+    float force;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+       
         rb = GetComponent<Rigidbody2D>();
         navMesh = GetComponent<NavMeshAgent>();
         navMesh.updateRotation = false;
@@ -19,7 +21,7 @@ public class EnemyController : MonoBehaviour
     // Update is called once per frame
     public void Awake()
     {
-        mPC = GetComponent<MPlayerController>();
+        
     }
     void Update()
     {
@@ -31,7 +33,7 @@ public class EnemyController : MonoBehaviour
         if(collision.gameObject.CompareTag("Player"))
         {
             mPC.playerHealth -= 1;
-            rb.AddForce(new Vector2(2, 2));
+            rb.AddForce(new Vector2(force * 2, force * 2));
         }
     }
 }
