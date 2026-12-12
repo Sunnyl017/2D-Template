@@ -10,7 +10,7 @@ public class MPlayerController : MonoBehaviour
     private float movementY;
     public float speed;
     public float playerHealth;
-    EnemyController enemyController;
+   public EnemyController enemyController;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

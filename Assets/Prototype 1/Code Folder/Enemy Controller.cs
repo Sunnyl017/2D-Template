@@ -19,6 +19,7 @@ public class EnemyController : MonoBehaviour
   
     public float KbDuration;
     public bool isPaused = false;
+    public Transform origin;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -60,12 +61,17 @@ public class EnemyController : MonoBehaviour
     {
         if(collision.gameObject.CompareTag("Player"))
         {
-            StartCoroutine(Pause(KbDuration));
+
             pos = gameObject.transform.position;
+
             mPC.playerHealth -= 1;
+
             KbDuration = 3;
-            direction = (transform.position - pos).normalized;
-            rb.linearVelocity = direction * kbForce;
+
+            StartCoroutine(Pause(KbDuration));
+          
+            //direction = (transform.position - origin.position).normalized;
+            //rb.linearVelocity = direction * kbForce;
         }
     }
 

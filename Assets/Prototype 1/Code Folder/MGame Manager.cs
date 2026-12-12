@@ -15,14 +15,15 @@ public class MGameManager : MonoBehaviour
     public Slider volumeSlider;
     public TextMeshProUGUI volumeText;
     public List<Scene> list;
-    public GameObject LockedDoorRoom2;
-    public GameObject LockedDoorTreasureRoom;
-    
+    [SerializeField]GameObject LockedDoorRoom2;
+    [SerializeField] GameObject LockedDoorTreasureRoom;
+    EnemyController enemyController;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         objectiveK = false;
         objectiveT = false;
+        enemyController = GetComponent<EnemyController>();
     }
     
    void Update()
@@ -87,6 +88,19 @@ public class MGameManager : MonoBehaviour
         {
             Debug.Log("Destroyed");
             Destroy(LockedDoorRoom2);
+        }
+    }
+
+    public void OnTriggerEnter2D(Collider2D collider)
+    {
+        if (this.gameObject.name == "Second Room Check")
+        {
+            Debug.Log("First Check");
+            if (collider.gameObject.CompareTag("Player"))
+            {
+                Debug.Log("2nd Room");
+                enemyController.isPlayerIn2ndRoom = true;
+            }
         }
     }
 

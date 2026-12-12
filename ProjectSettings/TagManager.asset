@@ -11,7 +11,6 @@ TagManager:
   - Walls
   - Treasure
   - Key
-  - Room2Check
   - Room
   layers:
   - Default
