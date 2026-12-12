@@ -9,6 +9,10 @@ TagManager:
   - Exit
   - Door
   - Walls
+  - Treasure
+  - Key
+  - Room2Check
+  - Room
   layers:
   - Default
   - TransparentFX

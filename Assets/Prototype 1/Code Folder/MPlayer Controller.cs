@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -9,6 +10,7 @@ public class MPlayerController : MonoBehaviour
     private float movementY;
     public float speed;
     public float playerHealth;
+    EnemyController enemyController;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -44,6 +46,16 @@ public class MPlayerController : MonoBehaviour
         if (playerHealth <= 0)
         {
             Destroy(this.gameObject);
+        }
+
+    }
+
+    public void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Room"))
+        {
+            Debug.Log("2nd Room");
+            enemyController.isPlayerIn2ndRoom = true;
         }
     }
 }

@@ -7,18 +7,22 @@ using UnityEngine.UIElements;
 using TMPro;
 public class MGameManager : MonoBehaviour
 {
-    public bool objective;
+    public bool objectiveK;
+    public bool objectiveT;
     public static MGameManager Instance;
     public bool isMuted = false;
     public float volume = 0.5f;
     public Slider volumeSlider;
     public TextMeshProUGUI volumeText;
     public List<Scene> list;
-    public GameObject RoomTwoDoor;
+    public GameObject LockedDoorRoom2;
+    public GameObject LockedDoorTreasureRoom;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        objective = false;
+        objectiveK = false;
+        objectiveT = false;
     }
     
    void Update()
@@ -74,10 +78,15 @@ public class MGameManager : MonoBehaviour
 
     public void DestroyDoor()
     {
-        if (objective == true)
+        if (objectiveT == true)
         {
             Debug.Log("Destroyed");
-            Destroy(RoomTwoDoor);
+            Destroy(LockedDoorTreasureRoom);
+        }
+        if (objectiveK == true)
+        {
+            Debug.Log("Destroyed");
+            Destroy(LockedDoorRoom2);
         }
     }
 
