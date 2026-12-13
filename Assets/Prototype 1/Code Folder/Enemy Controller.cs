@@ -11,7 +11,7 @@ public class EnemyController : MonoBehaviour
     Rigidbody2D rb;
     NavMeshAgent navMesh;
     float force;
-    public bool isPlayerIn2ndRoom;
+  public MGameManager gameManager;
     [SerializeField] GameObject EnemySpawn;
    public new Vector3 pos;
     public new Vector3 direction;
@@ -23,7 +23,7 @@ public class EnemyController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        isPlayerIn2ndRoom = false;
+
         rb = GetComponent<Rigidbody2D>();
         navMesh = GetComponent<NavMeshAgent>();
         navMesh.updateRotation = false;
@@ -36,11 +36,11 @@ public class EnemyController : MonoBehaviour
 
     void Update()
     {
-        if (isPlayerIn2ndRoom == false && isPaused == false)
+        if (gameManager.PlayerIsInSecondRoom == false && isPaused == false)
         {
             navMesh.destination = gameObject.transform.position;
         }
-        if (isPlayerIn2ndRoom == true)
+        if (gameManager.PlayerIsInSecondRoom == true)
         {
             navMesh.destination = EnemySpawn.transform.position;
         }

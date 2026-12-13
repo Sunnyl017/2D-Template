@@ -5,6 +5,9 @@ using System.Collections;
 using UnityEngine.UIElements;
 
 using TMPro;
+using NavMeshPlus.Components;
+using UnityEditor.AI;
+using UnityEditor.UI;
 public class MGameManager : MonoBehaviour
 {
     public bool objectiveK;
@@ -17,18 +20,22 @@ public class MGameManager : MonoBehaviour
     public List<Scene> list;
     [SerializeField]GameObject LockedDoorRoom2;
     [SerializeField] GameObject LockedDoorTreasureRoom;
-    EnemyController enemyController;
+   public bool PlayerIsInSecondRoom;
+    
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         objectiveK = false;
         objectiveT = false;
-        enemyController = GetComponent<EnemyController>();
+        PlayerIsInSecondRoom = false;
+        
     }
     
    void Update()
     {
         DestroyDoor();
+     
     }
 
 
@@ -99,7 +106,7 @@ public class MGameManager : MonoBehaviour
             if (collider.gameObject.CompareTag("Player"))
             {
                 Debug.Log("2nd Room");
-                enemyController.isPlayerIn2ndRoom = true;
+                PlayerIsInSecondRoom = true;
             }
         }
     }

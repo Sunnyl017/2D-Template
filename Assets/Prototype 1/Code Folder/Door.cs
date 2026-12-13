@@ -15,10 +15,6 @@ public class Door : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (respawnTimer > 0)
-        {
-            respawnTimer -= Time.deltaTime;
-        }
         DoorRespawn();
     }
 
@@ -29,10 +25,10 @@ public class Door : MonoBehaviour
             respawnTimer = 3;
 
         }
-        //if (respawnTimer > 0)
-        //{
-        //    respawnTimer -= Time.deltaTime;
-        //}
+        if (respawnTimer > 0)
+        {
+            respawnTimer -= Time.deltaTime;
+        }
         else
         {
             respawnTimer = 0;

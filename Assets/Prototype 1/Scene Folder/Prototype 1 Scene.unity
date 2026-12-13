@@ -1797,6 +1797,7 @@ MonoBehaviour:
   list: []
   LockedDoorRoom2: {fileID: 1982119529}
   LockedDoorTreasureRoom: {fileID: 613804602}
+  PlayerIsInSecondRoom: 0
 --- !u!114 &636017033
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2800,7 +2801,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
   gameObject: {fileID: 916322808}
   mPC: {fileID: 916322816}
-  isPlayerIn2ndRoom: 0
+  gameManager: {fileID: 636017032}
   EnemySpawn: {fileID: 1969993380}
   pos: {x: 0, y: 0, z: 0}
   direction: {x: 0, y: 0, z: 0}
@@ -4237,6 +4238,7 @@ MonoBehaviour:
   list: []
   LockedDoorRoom2: {fileID: 0}
   LockedDoorTreasureRoom: {fileID: 0}
+  PlayerIsInSecondRoom: 0
 --- !u!212 &1112948145
 SpriteRenderer:
   serializedVersion: 2

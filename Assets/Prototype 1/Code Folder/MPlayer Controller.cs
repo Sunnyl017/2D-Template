@@ -10,7 +10,7 @@ public class MPlayerController : MonoBehaviour
     private float movementY;
     public float speed;
     public float playerHealth;
-   public EnemyController enemyController;
+  
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -50,12 +50,12 @@ public class MPlayerController : MonoBehaviour
 
     }
 
-    public void OnCollisionEnter2D(Collision2D collision)
-    {
-        if (collision.gameObject.CompareTag("Room"))
-        {
-            Debug.Log("2nd Room");
-            enemyController.isPlayerIn2ndRoom = true;
-        }
-    }
+    //public void OnCollisionEnter2D(Collision2D collision)
+    //{
+    //    if (collision.gameObject.CompareTag("Room"))
+    //    {
+    //        Debug.Log("2nd Room");
+    //        enemyController.isPlayerIn2ndRoom = true;
+    //    }
+    //}
 }
