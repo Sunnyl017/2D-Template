@@ -3,6 +3,7 @@ using UnityEditor.PackageManager;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
+using NavMeshPlus.Components;
 
 public class DoorOpening : MonoBehaviour
 {
@@ -15,12 +16,14 @@ public class DoorOpening : MonoBehaviour
     public Door doorCode;
     public LayerMask Mask;
   public GameObject gameObject;
+    [SerializeField] public NavMeshSurface surface2D;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         doorCode = GetComponent<Door>();
         valid = false;
-        isLeft = false; 
+        isLeft = false;
+        surface2D.BuildNavMeshAsync();
     }
 
     // Update is called once per frame
@@ -30,7 +33,6 @@ public class DoorOpening : MonoBehaviour
         if (timeValid > 0)
         {
             timeValid -= Time.deltaTime;
-
         }
         else
         {
@@ -65,7 +67,9 @@ public class DoorOpening : MonoBehaviour
         {
             if (hitInfo.collider.CompareTag("Door"))
             {
+                surface2D.BuildNavMesh();
                 hitInfo.collider.gameObject.SetActive(false);
+               
             }
             Debug.Log("hit found" + hitInfo);
             Debug.DrawRay(hitInfo.point, hitInfo.normal, Color.cyan, .5f);

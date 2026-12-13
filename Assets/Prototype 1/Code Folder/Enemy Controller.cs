@@ -3,6 +3,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
 using System.Collections;
+using NavMeshPlus.Components;
 
 public class EnemyController : MonoBehaviour
 {
@@ -20,6 +21,8 @@ public class EnemyController : MonoBehaviour
     public float KbDuration;
     public bool isPaused = false;
     public Transform origin;
+    
+    float timer = 5;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -28,7 +31,8 @@ public class EnemyController : MonoBehaviour
         navMesh = GetComponent<NavMeshAgent>();
         navMesh.updateRotation = false;
         navMesh.updateUpAxis = false;
-
+       
+        
     }
 
     // Update is called once per frame
@@ -52,7 +56,18 @@ public class EnemyController : MonoBehaviour
         {
             KbDuration = 0;
         }
-        
+     if(timer >= 0)
+        {
+            timer -= Time.deltaTime;
+        }
+        else
+        {
+            timer = 5;
+        }
+        if (timer <= 0)
+        {
+          
+        }
     }
    
 
@@ -61,7 +76,6 @@ public class EnemyController : MonoBehaviour
     {
         if(collision.gameObject.CompareTag("Player"))
         {
-
             pos = gameObject.transform.position;
 
             mPC.playerHealth -= 1;
@@ -85,4 +99,9 @@ public class EnemyController : MonoBehaviour
         rb.linearVelocity = Vector2.zero;
     }
 
+    //public void RePathing()
+    //{
+    //    surface2D.BuildNavMeshAsync();
+    //}
+   
 }
