@@ -1701,10 +1701,10 @@ GameObject:
   m_Component:
   - component: {fileID: 636017031}
   - component: {fileID: 636017030}
-  - component: {fileID: 636017032}
   - component: {fileID: 636017034}
   - component: {fileID: 636017033}
   - component: {fileID: 636017035}
+  - component: {fileID: 636017032}
   m_Layer: 0
   m_Name: Game Manager
   m_TagString: Untagged
@@ -1789,6 +1789,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d49d4c9c62140d4ba893c166f0a4cd4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MGameManager
+  PlayerIsInSecondRoom: 0
   objectiveK: 0
   objectiveT: 0
   isMuted: 0
@@ -1797,7 +1798,7 @@ MonoBehaviour:
   list: []
   LockedDoorRoom2: {fileID: 1982119529}
   LockedDoorTreasureRoom: {fileID: 613804602}
-  PlayerIsInSecondRoom: 0
+  tester: 0
 --- !u!114 &636017033
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2801,7 +2802,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
   gameObject: {fileID: 916322808}
   mPC: {fileID: 916322816}
-  gameManager: {fileID: 636017032}
+  gameManager: {fileID: 1112948144}
   EnemySpawn: {fileID: 1969993380}
   pos: {x: 0, y: 0, z: 0}
   direction: {x: 0, y: 0, z: 0}
@@ -2809,6 +2810,7 @@ MonoBehaviour:
   KbDuration: 0
   isPaused: 0
   origin: {fileID: 916322823}
+  R2: 0
 --- !u!1 &875028475
 GameObject:
   m_ObjectHideFlags: 0
@@ -3373,6 +3375,7 @@ GameObject:
   - component: {fileID: 932093856}
   - component: {fileID: 932093860}
   - component: {fileID: 932093861}
+  - component: {fileID: 932093862}
   m_Layer: 7
   m_Name: Door
   m_TagString: Door
@@ -3541,6 +3544,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Door
   gameObject: {fileID: 932093855}
   respawnTimer: 3
+--- !u!114 &932093862
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 932093855}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9809bf1345abc5648af68b3a82653f08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NavMeshPlus::NavMeshPlus.Components.NavMeshModifier
+  m_OverrideArea: 1
+  m_Area: 1
+  m_IgnoreFromBuild: 0
+  m_AffectedAgents: ffffffff
 --- !u!1 &984299782
 GameObject:
   m_ObjectHideFlags: 0
@@ -4031,6 +4050,7 @@ GameObject:
   - component: {fileID: 1104132953}
   - component: {fileID: 1104132956}
   - component: {fileID: 1104132957}
+  - component: {fileID: 1104132958}
   m_Layer: 7
   m_Name: Door (1)
   m_TagString: Door
@@ -4199,6 +4219,22 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 7
+--- !u!114 &1104132958
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1104132952}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9809bf1345abc5648af68b3a82653f08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: NavMeshPlus::NavMeshPlus.Components.NavMeshModifier
+  m_OverrideArea: 1
+  m_Area: 1
+  m_IgnoreFromBuild: 0
+  m_AffectedAgents: ffffffff
 --- !u!1 &1112948143
 GameObject:
   m_ObjectHideFlags: 0
@@ -4230,6 +4266,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d49d4c9c62140d4ba893c166f0a4cd4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MGameManager
+  PlayerIsInSecondRoom: 0
   objectiveK: 0
   objectiveT: 0
   isMuted: 0
@@ -4238,7 +4275,7 @@ MonoBehaviour:
   list: []
   LockedDoorRoom2: {fileID: 0}
   LockedDoorTreasureRoom: {fileID: 0}
-  PlayerIsInSecondRoom: 0
+  tester: 0
 --- !u!212 &1112948145
 SpriteRenderer:
   serializedVersion: 2
@@ -4286,7 +4323,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3
+  m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -4307,7 +4344,7 @@ Transform:
   m_GameObject: {fileID: 1112948143}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5, y: 13.4, z: 0}
+  m_LocalPosition: {x: 4.97, y: 13.27, z: 0}
   m_LocalScale: {x: 6.022593, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8078,9 +8115,7 @@ GameObject:
   - component: {fileID: 1989926270}
   - component: {fileID: 1989926273}
   - component: {fileID: 1989926274}
-  - component: {fileID: 1989926277}
   - component: {fileID: 1989926276}
-  - component: {fileID: 1989926275}
   m_Layer: 7
   m_Name: Door (2)
   m_TagString: Door
@@ -8249,20 +8284,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 7
---- !u!114 &1989926275
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1989926269}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 709c8d6349be44c68dff3d220992400c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: NavMeshPlus::NavMeshPlus.Components.NavMeshModifierTilemap
-  m_AffectedAgents: ffffffff
-  m_TileModifiers: []
 --- !u!114 &1989926276
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8275,48 +8296,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9809bf1345abc5648af68b3a82653f08, type: 3}
   m_Name: 
   m_EditorClassIdentifier: NavMeshPlus::NavMeshPlus.Components.NavMeshModifier
-  m_OverrideArea: 0
-  m_Area: 0
+  m_OverrideArea: 1
+  m_Area: 1
   m_IgnoreFromBuild: 0
   m_AffectedAgents: ffffffff
---- !u!1839735485 &1989926277
-Tilemap:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1989926269}
-  m_Enabled: 1
-  m_Tiles: {}
-  m_AnimatedTiles: {}
-  m_TileAssetArray: []
-  m_TileSpriteArray: []
-  m_TileMatrixArray: []
-  m_TileColorArray: []
-  m_TileObjectToInstantiateArray: []
-  m_AnimationFrameRate: 1
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Origin: {x: 0, y: 0, z: 0}
-  m_Size: {x: 0, y: 0, z: 1}
-  m_TileAnchor: {x: 0.5, y: 0.5, z: 0}
-  m_TileOrientation: 0
-  m_TileOrientationMatrix:
-    e00: 1
-    e01: 0
-    e02: 0
-    e03: 0
-    e10: 0
-    e11: 1
-    e12: 0
-    e13: 0
-    e20: 0
-    e21: 0
-    e22: 1
-    e23: 0
-    e30: 0
-    e31: 0
-    e32: 0
-    e33: 1
 --- !u!1 &2105526319
 GameObject:
   m_ObjectHideFlags: 0
@@ -8587,6 +8570,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2531246586357935522, guid: 7028732725adb1b4c91738d1a6e35ba0, type: 3}
+      propertyPath: surface2D
+      value: 
+      objectReference: {fileID: 636017034}
     - target: {fileID: 2531246586357935522, guid: 7028732725adb1b4c91738d1a6e35ba0, type: 3}
       propertyPath: gameObject
       value: 

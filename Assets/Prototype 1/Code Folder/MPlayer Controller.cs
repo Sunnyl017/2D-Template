@@ -16,7 +16,7 @@ public class MPlayerController : MonoBehaviour
     {
         collider = GetComponent<Collider2D>();
         rb = GetComponent<Rigidbody2D>();
-        playerHealth = 3;
+        playerHealth = 5;
     }
 
  public void OnMove(InputValue value)

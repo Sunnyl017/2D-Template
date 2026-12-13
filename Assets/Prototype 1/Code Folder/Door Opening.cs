@@ -4,6 +4,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 using NavMeshPlus.Components;
+using System.Collections.Generic;
+using System.Collections;
 
 public class DoorOpening : MonoBehaviour
 {

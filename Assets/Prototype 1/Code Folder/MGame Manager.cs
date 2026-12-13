@@ -10,6 +10,7 @@ using UnityEditor.AI;
 using UnityEditor.UI;
 public class MGameManager : MonoBehaviour
 {
+    public bool PlayerIsInSecondRoom;
     public bool objectiveK;
     public bool objectiveT;
     public static MGameManager Instance;
@@ -20,7 +21,7 @@ public class MGameManager : MonoBehaviour
     public List<Scene> list;
     [SerializeField]GameObject LockedDoorRoom2;
     [SerializeField] GameObject LockedDoorTreasureRoom;
-   public bool PlayerIsInSecondRoom;
+    public bool tester;
     
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -28,14 +29,16 @@ public class MGameManager : MonoBehaviour
     {
         objectiveK = false;
         objectiveT = false;
-        PlayerIsInSecondRoom = false;
-        
+        PlayerIsInSecondRoom = false;   
     }
     
    void Update()
     {
         DestroyDoor();
-     
+       if(PlayerIsInSecondRoom == true)
+        {
+            tester = true;
+        }
     }
 
 
@@ -88,24 +91,21 @@ public class MGameManager : MonoBehaviour
     {
         if (objectiveT == true)
         {
-            Debug.Log("Destroyed");
             Destroy(LockedDoorTreasureRoom);
         }
         if (objectiveK == true)
         {
-            Debug.Log("Destroyed");
             Destroy(LockedDoorRoom2);
         }
     }
 
     public void OnTriggerEnter2D(Collider2D collider)
     {
+       
         if (this.gameObject.name == "Second Room Check")
         {
-            Debug.Log("First Check");
             if (collider.gameObject.CompareTag("Player"))
             {
-                Debug.Log("2nd Room");
                 PlayerIsInSecondRoom = true;
             }
         }

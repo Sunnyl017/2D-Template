@@ -1,9 +1,10 @@
 using System;
+using System.Collections;
+using NavMeshPlus.Components;
+using Pathfinding;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
-using System.Collections;
-using NavMeshPlus.Components;
 
 public class EnemyController : MonoBehaviour
 {
@@ -14,18 +15,18 @@ public class EnemyController : MonoBehaviour
     float force;
   public MGameManager gameManager;
     [SerializeField] GameObject EnemySpawn;
-   public new Vector3 pos;
-    public new Vector3 direction;
+    private new Vector3 pos;
+    private new Vector3 direction;
     public float kbForce;
   
     public float KbDuration;
-    public bool isPaused = false;
+    public bool isPaused;
     public Transform origin;
     
-    float timer = 5;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        isPaused = false;
 
         rb = GetComponent<Rigidbody2D>();
         navMesh = GetComponent<NavMeshAgent>();
@@ -36,10 +37,12 @@ public class EnemyController : MonoBehaviour
     }
 
     // Update is called once per frame
-   
+
 
     void Update()
     {
+        
+        
         if (gameManager.PlayerIsInSecondRoom == false && isPaused == false)
         {
             navMesh.destination = gameObject.transform.position;
@@ -52,21 +55,9 @@ public class EnemyController : MonoBehaviour
         {
             KbDuration -= Time.deltaTime;
         }
-       else
-        {
-            KbDuration = 0;
-        }
-     if(timer >= 0)
-        {
-            timer -= Time.deltaTime;
-        }
         else
         {
-            timer = 5;
-        }
-        if (timer <= 0)
-        {
-          
+            KbDuration = 0;
         }
     }
    
@@ -76,32 +67,27 @@ public class EnemyController : MonoBehaviour
     {
         if(collision.gameObject.CompareTag("Player"))
         {
-            pos = gameObject.transform.position;
+
 
             mPC.playerHealth -= 1;
 
             KbDuration = 3;
-
             StartCoroutine(Pause(KbDuration));
-          
             //direction = (transform.position - origin.position).normalized;
             //rb.linearVelocity = direction * kbForce;
+
+
         }
     }
 
     private IEnumerator Pause(float KbDuration)
     {
         isPaused = true;
-
-        yield return new WaitForSeconds(KbDuration);
+        navMesh.destination = transform.position;
+       yield return new WaitForSeconds(KbDuration);
 
         isPaused = false;
         rb.linearVelocity = Vector2.zero;
     }
-
-    //public void RePathing()
-    //{
-    //    surface2D.BuildNavMeshAsync();
-    //}
    
 }
