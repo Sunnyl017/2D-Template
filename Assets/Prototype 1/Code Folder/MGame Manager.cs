@@ -29,9 +29,11 @@ public class MGameManager : MonoBehaviour
     {
         objectiveK = false;
         objectiveT = false;
-        PlayerIsInSecondRoom = false;   
+        PlayerIsInSecondRoom = false;
+       
     }
     
+
    void Update()
     {
         DestroyDoor();
@@ -39,6 +41,7 @@ public class MGameManager : MonoBehaviour
         {
             tester = true;
         }
+        IsDoorActive();
     }
 
 
@@ -107,6 +110,17 @@ public class MGameManager : MonoBehaviour
             if (collider.gameObject.CompareTag("Player"))
             {
                 PlayerIsInSecondRoom = true;
+            }
+        }
+    }
+
+    public void IsDoorActive()
+    {
+        GameObject door = GameObject.FindWithTag("Door");
+        {
+            if (door.activeInHierarchy != true)
+            {
+                Debug.Log("Doorded");
             }
         }
     }

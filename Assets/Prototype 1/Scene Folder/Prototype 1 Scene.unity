@@ -1651,7 +1651,7 @@ SpriteRenderer:
   m_SortingOrder: 3
   m_MaskInteraction: 0
   m_Sprite: {fileID: -3337038689812066966, guid: dc06d3ad138f1504bace374bcf31a755, type: 3}
-  m_Color: {r: 1, g: 0.88235295, b: 0, a: 1}
+  m_Color: {r: 1, g: 0.90821296, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -2802,7 +2802,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
   gameObject: {fileID: 916322808}
   mPC: {fileID: 916322816}
-  gameManager: {fileID: 636017032}
+  gameManager: {fileID: 1112948144}
   EnemySpawn: {fileID: 1969993380}
   kbForce: 3
   KbDuration: 0

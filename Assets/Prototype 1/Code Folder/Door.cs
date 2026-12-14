@@ -20,7 +20,7 @@ public class Door : MonoBehaviour
 
     public void DoorRespawn()                                                                                                                                                        
     {
-       if(this.gameObject.activeSelf == false) 
+       if(this.gameObject.activeInHierarchy == false) 
         {
             respawnTimer = 3;
 
