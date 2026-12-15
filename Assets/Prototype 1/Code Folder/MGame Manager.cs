@@ -8,6 +8,7 @@ using TMPro;
 using NavMeshPlus.Components;
 using UnityEditor.AI;
 using UnityEditor.UI;
+using Pathfinding;
 public class MGameManager : MonoBehaviour
 {
     public bool PlayerIsInSecondRoom;
@@ -22,15 +23,17 @@ public class MGameManager : MonoBehaviour
     [SerializeField]GameObject LockedDoorRoom2;
     [SerializeField] GameObject LockedDoorTreasureRoom;
     public bool tester;
-    
-
+    //public List<GameObject> doors = new List<GameObject>();
+    [SerializeField]private DoorOpening doorOpeningScript;
+    [SerializeField]private GameObject door;
+private float doorRespawnTimer = 0; 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         objectiveK = false;
         objectiveT = false;
         PlayerIsInSecondRoom = false;
-       
+        
     }
     
 
@@ -41,7 +44,16 @@ public class MGameManager : MonoBehaviour
         {
             tester = true;
         }
-        IsDoorActive();
+       
+
+        doorRespawnTimer -= Time.deltaTime;
+        {
+        if(doorRespawnTimer  < 0)
+            {
+                IsDoorActive();
+                doorRespawnTimer = 0;
+            }
+        }
     }
 
 
@@ -116,11 +128,17 @@ public class MGameManager : MonoBehaviour
 
     public void IsDoorActive()
     {
-        GameObject door = GameObject.FindWithTag("Door");
+        if (this.gameObject.name == "Game Manager")
         {
-            if (door.activeInHierarchy != true)
+            if (doorOpeningScript.isDestroyed == true)
             {
-                Debug.Log("Doorded");
+                doorRespawnTimer = 3;
+                Debug.Log("hit");
+                doorOpeningScript.isDestroyed = false;
+                for (int i = 0; i < 1; i--)
+                {
+                    Instantiate(door, doorOpeningScript.hitInfo.point, Quaternion.identity);
+                }
             }
         }
     }

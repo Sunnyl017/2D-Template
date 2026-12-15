@@ -17,7 +17,7 @@ public class DoorOpening : MonoBehaviour
     public float timeValid = 3;
     public Door doorCode;
     public LayerMask Mask;
-  public GameObject gameObject;
+    public bool isDestroyed;
     [SerializeField] public NavMeshSurface surface2D;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -26,6 +26,7 @@ public class DoorOpening : MonoBehaviour
         valid = false;
         isLeft = false;
         surface2D.BuildNavMeshAsync();
+        isDestroyed = false;
     }
 
     // Update is called once per frame
@@ -54,13 +55,13 @@ public class DoorOpening : MonoBehaviour
         {
             hitInfo = Physics2D.Raycast(transform.position, Vector2.left, 2f, Mask);
             Debug.DrawRay(transform.position, Vector2.left * 2f, Color.purple, 2f);
-            timeValid = 3f;
+            timeValid = .5f;
         }
         else if (Mouse.current.leftButton.wasPressedThisFrame)
         {
             hitInfo = Physics2D.Raycast(transform.position, Vector2.right, 2f, Mask);
             Debug.DrawRay(transform.position, Vector2.right * 2f, Color.purple, 2f);
-            timeValid = 3f;
+            timeValid = .5f;
            
         }
        
@@ -69,9 +70,11 @@ public class DoorOpening : MonoBehaviour
         {
             if (hitInfo.collider.CompareTag("Door"))
             {
+           
                 surface2D.BuildNavMesh();
-                hitInfo.collider.gameObject.SetActive(false);
-               
+                Destroy(hitInfo.collider.gameObject);
+                //hitInfo.collider.gameObject.SetActive(false);
+               isDestroyed = true;
             }
             Debug.Log("hit found" + hitInfo);
             Debug.DrawRay(hitInfo.point, hitInfo.normal, Color.cyan, .5f);
