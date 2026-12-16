@@ -537,7 +537,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1cb9185c7aec50b4b97cca8afa5bec13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door
-  gameObject: {fileID: 236565229}
+  doorPrefab: {fileID: 0}
+  spawnPoint: {fileID: 0}
+  forLoopValue: 0
   respawnTimer: 0
 --- !u!50 &236565232
 Rigidbody2D:
@@ -1799,6 +1801,8 @@ MonoBehaviour:
   LockedDoorRoom2: {fileID: 1982119529}
   LockedDoorTreasureRoom: {fileID: 613804602}
   tester: 0
+  doorOpeningScript: {fileID: 916322827}
+  door: {fileID: 5815829737390665514, guid: 5aa52ad4868d7d2438d93773a1621e10, type: 3}
 --- !u!114 &636017033
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3359,6 +3363,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3758532994376081974, guid: 7028732725adb1b4c91738d1a6e35ba0, type: 3}
   m_PrefabInstance: {fileID: 2436608259715523767}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &916322827 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2531246586357935522, guid: 7028732725adb1b4c91738d1a6e35ba0, type: 3}
+  m_PrefabInstance: {fileID: 2436608259715523767}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 916322808}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 101e433c4d4c0034ab45cf90ff7900fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DoorOpening
 --- !u!1 &932093855
 GameObject:
   m_ObjectHideFlags: 0
@@ -3374,7 +3389,7 @@ GameObject:
   - component: {fileID: 932093861}
   - component: {fileID: 932093862}
   m_Layer: 7
-  m_Name: Door
+  m_Name: Door 1
   m_TagString: Door
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3493,9 +3508,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 932093855}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -1.93, y: -0.04, z: 0.246}
-  m_LocalScale: {x: 8, y: 5.0422573, z: 1}
+  m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: -1.93, y: -0.04000002, z: 0.2460002}
+  m_LocalScale: {x: 8, y: 5.0422564, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1655351792}
@@ -3539,7 +3554,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1cb9185c7aec50b4b97cca8afa5bec13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door
-  gameObject: {fileID: 932093855}
+  doorPrefab: {fileID: 932093855}
+  spawnPoint: {fileID: 932093858}
+  forLoopValue: 0
   respawnTimer: 3
 --- !u!114 &932093862
 MonoBehaviour:
@@ -4049,7 +4066,7 @@ GameObject:
   - component: {fileID: 1104132957}
   - component: {fileID: 1104132958}
   m_Layer: 7
-  m_Name: Door (1)
+  m_Name: Door 3
   m_TagString: Door
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4169,8 +4186,8 @@ Transform:
   m_GameObject: {fileID: 1104132952}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 7.57, y: 0, z: -2.7600007}
-  m_LocalScale: {x: 8, y: 5.042257, z: 1}
+  m_LocalPosition: {x: 7.57, y: 0, z: -2.7600017}
+  m_LocalScale: {x: 8, y: 5.042256, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1655351792}
@@ -4187,7 +4204,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1cb9185c7aec50b4b97cca8afa5bec13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door
-  gameObject: {fileID: 1104132952}
+  doorPrefab: {fileID: 1104132952}
+  spawnPoint: {fileID: 1104132955}
+  forLoopValue: 0
   respawnTimer: 0
 --- !u!50 &1104132957
 Rigidbody2D:
@@ -4273,6 +4292,8 @@ MonoBehaviour:
   LockedDoorRoom2: {fileID: 0}
   LockedDoorTreasureRoom: {fileID: 0}
   tester: 0
+  doorOpeningScript: {fileID: 0}
+  door: {fileID: 0}
 --- !u!212 &1112948145
 SpriteRenderer:
   serializedVersion: 2
@@ -5936,7 +5957,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1cb9185c7aec50b4b97cca8afa5bec13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door
-  gameObject: {fileID: 1590463403}
+  doorPrefab: {fileID: 0}
+  spawnPoint: {fileID: 0}
+  forLoopValue: 0
   respawnTimer: 0
 --- !u!50 &1590463406
 Rigidbody2D:
@@ -6409,9 +6432,9 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1104132955}
-  - {fileID: 1989926272}
   - {fileID: 932093858}
+  - {fileID: 1989926272}
+  - {fileID: 1104132955}
   m_Father: {fileID: 636017031}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1662096214
@@ -8114,7 +8137,7 @@ GameObject:
   - component: {fileID: 1989926274}
   - component: {fileID: 1989926276}
   m_Layer: 7
-  m_Name: Door (2)
+  m_Name: Door 2
   m_TagString: Door
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8233,8 +8256,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1989926269}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -5.479, y: 0, z: 5.0447}
+  m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: -5.479, y: 0, z: 5.044702}
   m_LocalScale: {x: 8, y: 4.8148513, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8252,7 +8275,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1cb9185c7aec50b4b97cca8afa5bec13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door
-  gameObject: {fileID: 1989926269}
+  doorPrefab: {fileID: 1989926269}
+  spawnPoint: {fileID: 1989926272}
+  forLoopValue: 0
   respawnTimer: 0
 --- !u!50 &1989926274
 Rigidbody2D:
@@ -8567,6 +8592,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2531246586357935522, guid: 7028732725adb1b4c91738d1a6e35ba0, type: 3}
+      propertyPath: door
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2531246586357935522, guid: 7028732725adb1b4c91738d1a6e35ba0, type: 3}
+      propertyPath: timer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2531246586357935522, guid: 7028732725adb1b4c91738d1a6e35ba0, type: 3}
       propertyPath: surface2D
       value: 

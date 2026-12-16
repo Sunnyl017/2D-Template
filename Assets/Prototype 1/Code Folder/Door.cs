@@ -1,40 +1,80 @@
+using System.Collections;
 using System.Threading;
 using UnityEngine;
 
 public class Door : MonoBehaviour
 {
-    public GameObject gameObject;
     private bool isActive;
-    public float respawnTimer;
+    public GameObject doorPrefab;
+    public Transform spawnPoint;
+    public float forLoopValue;
+    public float respawnTimer = 2f;
+    private GameObject currentInstance;
+    private bool isRespawning = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        //DoorRespawn();
+        isRespawning = false;
     }
 
     // Update is called once per frame
     void Update()
     {
-        DoorRespawn();
+    if(currentInstance == null && !isRespawning)
+        {
+            StartCoroutine(RespawnRoutine());
+        }
     }
 
-    public void DoorRespawn()                                                                                                                                                        
+     void DoorRespawn()
     {
-       if(this.gameObject.activeInHierarchy == false) 
-        {
-            respawnTimer = 3;
 
-        }
-        if (respawnTimer > 0)
+        for (int i = 1; i <= forLoopValue; i++)
         {
-            respawnTimer -= Time.deltaTime;
+            currentInstance = Instantiate(doorPrefab, spawnPoint.position, Quaternion.identity);
         }
-        else
+    }
+
+    IEnumerator RespawnRoutine()
+    {
+        isRespawning = true; 
+
+        yield return new WaitForSeconds(respawnTimer);  
+        
+        DoorRespawn();
+        isRespawning=false;
+    }
+    public void IsDoorActive()
+    {
+
+        //if (this.gameObject.name == "Door Position")
+        //{
+        //    if (respawnTimer == 0)
+        //            {
+        //                Debug.Log("Time is zero");
+        //                for (int i = 0; i < forLoopValue; i++)
+        //                {
+        //                    doorOpeningScript.isDestroyed = false;
+        //                    Instantiate(door, transform.position, Quaternion.identity);
+        //                    Debug.Log("Door Spawned");
+        //                    forLoopValue = 0f;
+        //                }
+        //            }
+        //        }
+        //    }
+    }
+
+    public void ObjectiveDoor()
+    {
+        if(gameObject.name == "Objective Door")
         {
-            respawnTimer = 0;
-            this.gameObject.SetActive(true);
+            if(this.gameObject.activeSelf == false)
+            {
+
+            }
         }
-
-
     }
 }
+
+

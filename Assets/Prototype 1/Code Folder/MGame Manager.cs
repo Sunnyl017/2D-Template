@@ -14,6 +14,7 @@ public class MGameManager : MonoBehaviour
     public bool PlayerIsInSecondRoom;
     public bool objectiveK;
     public bool objectiveT;
+    public bool objectiveFloodGates;
     public static MGameManager Instance;
     public bool isMuted = false;
     public float volume = 0.5f;
@@ -26,7 +27,9 @@ public class MGameManager : MonoBehaviour
     //public List<GameObject> doors = new List<GameObject>();
     [SerializeField]private DoorOpening doorOpeningScript;
     [SerializeField]private GameObject door;
-private float doorRespawnTimer = 0; 
+    float forLoopValue = 0f;
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -46,14 +49,7 @@ private float doorRespawnTimer = 0;
         }
        
 
-        doorRespawnTimer -= Time.deltaTime;
-        {
-        if(doorRespawnTimer  < 0)
-            {
-                IsDoorActive();
-                doorRespawnTimer = 0;
-            }
-        }
+    
     }
 
 
@@ -108,7 +104,7 @@ private float doorRespawnTimer = 0;
         {
             Destroy(LockedDoorTreasureRoom);
         }
-        if (objectiveK == true)
+        if (objectiveK == true && objectiveFloodGates == true)
         {
             Destroy(LockedDoorRoom2);
         }
@@ -126,21 +122,6 @@ private float doorRespawnTimer = 0;
         }
     }
 
-    public void IsDoorActive()
-    {
-        if (this.gameObject.name == "Game Manager")
-        {
-            if (doorOpeningScript.isDestroyed == true)
-            {
-                doorRespawnTimer = 3;
-                Debug.Log("hit");
-                doorOpeningScript.isDestroyed = false;
-                for (int i = 0; i < 1; i--)
-                {
-                    Instantiate(door, doorOpeningScript.hitInfo.point, Quaternion.identity);
-                }
-            }
-        }
-    }
+    
 
 }
